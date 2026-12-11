@@ -35,6 +35,7 @@ export default function GraphPage() {
           backgroundColor: bgColor
         }}
       >
+        <h1 className="visually-hidden">Graph Explorer</h1>
         <SPARQLGraphExplorer
           driver={driverInstance}
           initialSettings={args}

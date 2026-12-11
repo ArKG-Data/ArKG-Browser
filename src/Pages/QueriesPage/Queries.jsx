@@ -18,6 +18,7 @@ const QueriesPage = () => {
 
   return (
     <div className="iframe-container">
+      <h1 className="visually-hidden">SPARQL Queries</h1>
       <iframe 
         className="iframe"
         title="SPARQL Editor"

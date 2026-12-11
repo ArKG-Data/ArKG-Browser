@@ -451,7 +451,7 @@ ${DATING_GROUP_BY}`);
     <div className="mapRoot">
       <div className="mapHeader">
         <div className="mapHeaderTitle">
-          <div className="mapHeaderH1">Map Visualizer</div>
+          <h1 className="mapHeaderH1">Map Visualizer</h1>
           <div className="mapHeaderSub">Explore archaeological sites and filter by date range.</div>
         </div>
       </div>

@@ -82,7 +82,7 @@ const ChatbotPage = () => {
         <Container size="xl" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', width: '100%', minHeight: 0 }}>
             <Paper shadow="xl" radius="lg" pt="xl" px="xl" pb="sm" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', background: '#252525', border: '1px solid rgba(255, 255, 255, 0.08)', minHeight: 0 }}>
                 <Group justify="space-between" align="center" mb="lg">
-                    <Text size="xl" fw={800} variant="gradient" gradient={{ from: 'rgba(147, 197, 253, 1)', to: 'rgba(59, 130, 246, 1)', deg: 45 }}>
+                    <Text component="h1" m={0} size="xl" fw={800} variant="gradient" gradient={{ from: 'rgba(147, 197, 253, 1)', to: 'rgba(59, 130, 246, 1)', deg: 45 }}>
                         SPARQL Query Generator
                     </Text>
                     <Button 

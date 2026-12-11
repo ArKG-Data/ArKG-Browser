@@ -31,23 +31,23 @@ const DataPage = () => {
 
       <div className='markdown-body'>
 
-        <h1>Dataset Versions</h1>
+        <h2>Dataset Versions</h2>
 
         <div className='miniversion-container'>
-          <h2>Version 1.00</h2>
+          <h3>Version 1.00</h3>
           <p>The first RDF triples were generated. The data came from the Excel file “Mendez et al. 2015 mmc3.”.</p>
           <button onClick={() => handleDownload('v1.00')}> Download</button>
         </div>
 
         <div className='miniversion-container'>
-          <h2>Version 1.01</h2>
+          <h3>Version 1.01</h3>
           <p>Additional data was added, originating from the Excel file “Campbell and Quiroz 2015 database dates.</p>
           <p>The predicate <b>:TL_Age_AC_DC</b> was also added.</p>
           <button onClick={() => handleDownload('v1.01')}> Download</button>
         </div>
 
         <div className='miniversion-container'>
-          <h2>Version 1.02</h2>
+          <h3>Version 1.02</h3>
           <p>Two variants are available:</p>
           <ul>
             <li><b>Pure:</b> Contains only the core dating triples.</li>
@@ -60,7 +60,7 @@ const DataPage = () => {
         </div>
 
         <div className='miniversion-container'>
-          <h2>Version 1.10</h2>
+          <h3>Version 1.10</h3>
           <p>Major update. The dataset now covers <b>10,222 archaeological sites</b> (previously 244) and 588 datings. The core dating data were preserved, while identifiers, vocabulary and geographic information were restructured.</p>
           <ul>
             <li><b>New sites:</b> 9,978 sites from the Chilean National Monuments Council (CMN) archaeological registry were added to the original 244. Coordinates are now available for 10,221 of 10,222 sites.</li>
@@ -81,7 +81,7 @@ const DataPage = () => {
 
       </div>
 
-      <MarkdownViewer url={'https://raw.githubusercontent.com/ArKG-Data/ArKG-docs/refs/heads/main/bibliography.md'} />
+      <MarkdownViewer url={'https://raw.githubusercontent.com/ArKG-Data/ArKG-docs/refs/heads/main/bibliography.md'} headingOffset={1} />
 
     </div>
   );
