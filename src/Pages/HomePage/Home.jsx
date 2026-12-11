@@ -13,7 +13,7 @@ const HomePage = () => {
     <div className='HomePage-container'>
 
       <div className='img-container'>
-        <img src={fondo}></img>
+        <img src={fondo} alt="" />
       </div>
 
       <MarkdownViewer url={'https://raw.githubusercontent.com/ArKG-Data/ArKG-docs/refs/heads/main/what-is-arkg.md'}/>

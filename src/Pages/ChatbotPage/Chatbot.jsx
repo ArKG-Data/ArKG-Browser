@@ -158,6 +158,7 @@ const ChatbotPage = () => {
                 <form onSubmit={(e) => { e.preventDefault(); sendQuestion(); }} style={{ position: 'relative', marginTop: '1rem' }}>
                     <Textarea
                         placeholder="Describe the SPARQL query you want to generate..."
+                        aria-label="Describe the SPARQL query you want to generate"
                         value={inputText}
                         onChange={(e) => setInputText(e.currentTarget.value)}
                         onKeyDown={(e) => {
@@ -188,6 +189,7 @@ const ChatbotPage = () => {
                     />
                     <ActionIcon 
                         type="submit" 
+                        aria-label="Send"
                         size="lg" 
                         radius="xl" 
                         variant="filled"

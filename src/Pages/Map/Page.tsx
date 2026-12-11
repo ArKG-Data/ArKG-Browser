@@ -471,9 +471,10 @@ ${DATING_GROUP_BY}`);
             </div>
 
             <div className="mapTopbarRight">
-              <div className="modeButtons">
+              <div className="modeButtons" role="group" aria-label="Interaction mode">
                 <button
                   className={`modeBtn ${interactionMode === "click" ? "active" : ""}`}
+                  aria-pressed={interactionMode === "click"}
                   onClick={() => setInteractionMode("click")}
                   title="Click mode"
                 >
@@ -482,6 +483,7 @@ ${DATING_GROUP_BY}`);
                 </button>
                 <button
                   className={`modeBtn ${interactionMode === "area" ? "active" : ""}`}
+                  aria-pressed={interactionMode === "area"}
                   onClick={() => setInteractionMode("area")}
                   title="Area mode"
                 >
@@ -490,9 +492,10 @@ ${DATING_GROUP_BY}`);
                 </button>
               </div>
 
-              <div className="modeButtons">
+              <div className="modeButtons" role="group" aria-label="Show markers by">
                 <button
                   className={`modeBtn ${!showDatesCount ? "active" : ""}`}
+                  aria-pressed={!showDatesCount}
                   onClick={handleShowSites}
                   title="Show by sites"
                 >
@@ -501,6 +504,7 @@ ${DATING_GROUP_BY}`);
                 </button>
                 <button
                   className={`modeBtn ${showDatesCount ? "active" : ""}`}
+                  aria-pressed={showDatesCount}
                   onClick={handleShowDatings}
                   title="Show by datings"
                 >
@@ -512,6 +516,7 @@ ${DATING_GROUP_BY}`);
               <div className="modeButtons">
                 <button
                   className={`modeBtn ${showEmptySites ? "active" : ""}`}
+                  aria-pressed={showEmptySites}
                   onClick={handleToggleEmptySites}
                   title="Show sites without datings (CMN registry)"
                 >
@@ -539,15 +544,17 @@ ${DATING_GROUP_BY}`);
             <div className="mapSliderRow">
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <span className="mapSliderLabel">TIME RANGE</span>
-                <div className="modeButtons">
+                <div className="modeButtons" role="group" aria-label="Time scale">
                   <button
                     className={`modeBtn ${timeMode === "BP" ? "active" : ""}`}
+                    aria-pressed={timeMode === "BP"}
                     onClick={() => handleTimeModeChange("BP")}
                   >
                     BP
                   </button>
                   <button
                     className={`modeBtn ${timeMode === "BCE/CE" ? "active" : ""}`}
+                    aria-pressed={timeMode === "BCE/CE"}
                     onClick={() => handleTimeModeChange("BCE/CE")}
                   >
                     BCE/CE
@@ -570,6 +577,8 @@ ${DATING_GROUP_BY}`);
                   marks={sliderMarks}
                   value={dateRange as any}
                   onChange={(val) => setDateRange(val as number[])}
+                  ariaLabelForHandle={["Start of time range", "End of time range"]}
+                  ariaValueTextFormatterForHandle={(value) => formatYear(value, timeMode)}
                 />
               </div>
             </div>

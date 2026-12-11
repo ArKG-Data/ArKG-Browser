@@ -58,6 +58,7 @@ export default function SearchBar({ items, onSelect }: SearchBarProps) {
         }}
         onFocus={() => setOpen(true)}
         placeholder="Search site..."
+        aria-label="Search site"
         autoComplete="off"
       />
 
