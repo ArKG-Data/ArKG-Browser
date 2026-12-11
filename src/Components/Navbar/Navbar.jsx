@@ -1,26 +1,58 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { IconMenu2, IconX } from '@tabler/icons-react';
 import logo from "../../assets/home.svg"
 import "./Navbar.css"
 
+const NAV_LINKS = [
+  { to: "/news", label: "News" },
+  { to: "/queries", label: "Queries" },
+  { to: "/chatbot", label: "Chatbot" },
+  { to: "/map", label: "Map" },
+  { to: "/graph", label: "Graph" },
+  { to: "/data", label: "Data" },
+  { to: "/resources", label: "Resources" },
+  { to: "/about", label: "About" },
+];
+
 const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const closeMenu = () => setIsOpen(false);
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") closeMenu();
+  };
 
   return (
-    <div className="navbar-container">
+    <header className="navbar-container" onKeyDown={handleKeyDown}>
+      <Link className="navbar-logo" to="/" onClick={closeMenu}>
+        <img src={logo} alt="ArKG home" />
+      </Link>
 
-        <div className="logo">
-          <Link style={{paddingLeft: "6px"}} to="/">
-            <img src={logo}></img>
-          </Link>
-        </div>
-        <Link to="/news">News</Link>
-        <Link to="/queries">Queries</Link>
-        <Link to="/chatbot">Chatbot</Link>
-        <Link to="/map">Map</Link>
-        <Link to="/graph">Graph</Link>
-        <Link to="/data">Data</Link>
-        <Link to="/resources">Resources</Link>
-        <Link to="/about">About</Link>
-    </div>
+      <button
+        type="button"
+        className="navbar-toggle"
+        aria-expanded={isOpen}
+        aria-controls="main-navigation"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        {isOpen ? <IconX size={28} /> : <IconMenu2 size={28} />}
+      </button>
+
+      <nav
+        id="main-navigation"
+        aria-label="Main"
+        className={`navbar-links${isOpen ? " is-open" : ""}`}
+      >
+        {NAV_LINKS.map(({ to, label }) => (
+          <NavLink key={to} to={to} onClick={closeMenu}>
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+    </header>
   );
 };
 

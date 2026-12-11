@@ -51,3 +51,19 @@ body .markdown-body {
     border-radius: 16px;
     color: #000;
 }
+
+/* Small screens: let the content card use the full width instead of 70vw. */
+@media (max-width: 640px) {
+    body .markdown-body {
+        align-self: stretch;
+        width: auto;
+        margin-left: 12px;
+        margin-right: 12px;
+        padding: 16px;
+    }
+
+    /* Justified text leaves large gaps in narrow columns. */
+    .markdown-body p {
+        text-align: left;
+    }
+}

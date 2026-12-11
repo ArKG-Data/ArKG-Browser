@@ -1,4 +1,7 @@
 :root {
+  /* Fixed navbar height; pages offset their content with it. */
+  --navbar-height: max(48px, 6vh);
+
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;

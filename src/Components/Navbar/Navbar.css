@@ -3,30 +3,103 @@
     top: 0;
     z-index: 1030;
     width: 100%;
+    box-sizing: border-box;
     display: flex;
     flex-direction: row;
+    align-items: center;
     justify-content: flex-start;
-    height: 6vh;
-    background-color: #27292c
+    height: var(--navbar-height);
+    background-color: #27292c;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.logo img {
-    padding-top: 0.7vh;
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-left: 6px;
     margin-right: 0.05vw;
+}
+
+.navbar-logo img {
     height: 40px;
     width: 40px;
 }
 
+.navbar-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+}
 
 .navbar-container a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar-links a {
     margin-left: 0.5vw;
     margin-right: 1vw;
-    text-decoration: none;
     font-size: larger;
     padding-top: 1.2vh;
     padding-bottom: 1.2vh;
-    color: #fff;
     font-weight: 400;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-links a.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+}
+
+.navbar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    margin-right: 6px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Below this width the links no longer fit in one row. */
+@media (max-width: 640px) {
+    .navbar-toggle {
+        display: flex;
+    }
+
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: var(--navbar-height);
+        left: 0;
+        right: 0;
+        height: auto;
+        max-height: calc(100dvh - var(--navbar-height));
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0;
+        background-color: #27292c;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-links.is-open {
+        display: flex;
+    }
+
+    .navbar-links a {
+        margin: 0;
+        padding: 12px 20px;
+        min-height: 44px;
+        box-sizing: border-box;
+    }
 }
