@@ -77,10 +77,83 @@
     border: 0;
 }
 
-.resources-section .repo-description {
+.resources-section p {
     font-size: 1rem;
-    margin-bottom: 0;
+    margin: 0 0 0.75rem 0;
     color: #333;
+    line-height: 1.5;
+}
+
+.resources-section h3 {
+    margin: 1.5rem 0 0.5rem 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.resources-section code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+}
+
+.resources-section p code {
+    background-color: #f4f4f4;
+    padding: 2px 6px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.code-block {
+    margin: 0 0 1rem 0;
+    padding: 12px 14px;
+    background-color: #1f2328;
+    color: #e6edf3;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.resources-section .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.resources-section .repo-card {
+    margin: 0;
+    padding: 14px 16px;
+    background-color: #fff;
+    border: 1px solid #d0d0d0;
+    border-radius: 12px;
+}
+
+.repo-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+}
+
+.repo-stack {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #ececec;
+    color: #444;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.resources-section .repo-card p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.repo-card .repo-install {
+    margin: 10px 0 0 0;
+    font-size: 0.8rem;
 }
 
 
