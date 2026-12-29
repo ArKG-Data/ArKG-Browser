@@ -70,10 +70,25 @@
     cursor: pointer;
 }
 
+.navbar-github {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    margin-right: 6px;
+}
+
 /* Below this width the links no longer fit in one row. */
-@media (max-width: 640px) {
+@media (max-width: 700px) {
     .navbar-toggle {
         display: flex;
+    }
+
+    .navbar-github {
+        margin-left: 0;
     }
 
     .navbar-links {

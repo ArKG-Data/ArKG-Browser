@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { IconMenu2, IconX } from '@tabler/icons-react';
+import { IconBrandGithub, IconMenu2, IconX } from '@tabler/icons-react';
 import logo from "../../assets/home.svg"
 import "./Navbar.css"
 
@@ -52,6 +52,16 @@ const Navbar = () => {
           </NavLink>
         ))}
       </nav>
+
+      <a
+        className="navbar-github"
+        href="https://github.com/ArKG-Data/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+      >
+        <IconBrandGithub size={28} />
+      </a>
     </header>
   );
 };
