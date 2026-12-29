@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { IconBrandGithub } from '@tabler/icons-react';
 import logo from "../../assets/home.svg"
 import "./Navbar.css"
 
@@ -20,6 +21,15 @@ const Navbar = () => {
         <Link to="/data">Data</Link>
         <Link to="/resources">Resources</Link>
         <Link to="/about">About</Link>
+        <a
+          href="https://github.com/ArKG-Data/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}
+        >
+          <IconBrandGithub size={28} />
+        </a>
     </div>
   );
 };
