@@ -6,15 +6,16 @@
 }
 
 .img-container {
-    max-height: 65vh;
+    height: min(34vh, 30vw, 380px);
     display: flex;
     overflow: hidden;
 }
 
 .img-container img {
-    height: auto;
+    height: 100%;
     width: 100%;
-    overflow: hidden;
+    object-fit: cover;
+    object-position: center 55%;
 }
 
 .md-container-home {

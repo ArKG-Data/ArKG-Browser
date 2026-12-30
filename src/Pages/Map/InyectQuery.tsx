@@ -47,7 +47,7 @@ WHERE {
   OPTIONAL { ?s arkgp:14C_age ?14C_Age . }
   OPTIONAL { ?s arkgp:TL_Age_AC_DC ?TL_Age . }
 
-  # Presente fijo en 1950: año BCE/CE del 14C = 1950 - 14C_age (solo cambio de escala)
+  # Presente fijo en 1950: año BC/AD del 14C = 1950 - 14C_age (solo cambio de escala)
   BIND(1950 - ?14C_Age AS ?C14_Year)
 
   FILTER(
