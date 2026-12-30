@@ -3,3 +3,38 @@
     flex-direction: column;
     margin-top: 4vh;
 }
+
+/* Each news item: image beside its date, source, summary and link. */
+.news-container .markdown-body h2 {
+    clear: both;
+}
+
+.news-container .markdown-body hr {
+    clear: both;
+}
+
+.news-container .markdown-body p {
+    text-align: left;
+}
+
+.news-container .markdown-body img {
+    float: left;
+    width: 280px;
+    margin: 4px 24px 16px 0;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+}
+
+.news-container .markdown-body::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+@media (max-width: 640px) {
+    .news-container .markdown-body img {
+        float: none;
+        width: 100%;
+        margin: 0 0 8px 0;
+    }
+}

@@ -15,20 +15,20 @@ import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
 import "./map.css";
 
-type TimeMode = "BCE/CE" | "BP";
+type TimeMode = "BC/AD" | "BP";
 
 // "Presente" fijo en 1950 (convención de fechados 14C).
-// Eje interno del slider: año en escala BCE/CE (negativo = BCE). BP = PRESENT - año.
+// Eje interno del slider: año en escala BC/AD (negativo = BC). BP = PRESENT - año.
 const PRESENT = 1950;
 
 const MODE_LIMITS: Record<TimeMode, { min: number; max: number }> = {
   BP: { min: PRESENT - 14000, max: PRESENT }, // 14k BP → presente (0 BP)
-  "BCE/CE": { min: -12000, max: PRESENT }, // 12k BCE → presente (1950 CE)
+  "BC/AD": { min: -12000, max: PRESENT }, // 12k BC → presente (1950 AD)
 };
 
 // Un fechado es 14C o TL (excluyentes).
-//  - 14C: BP = 14C_age            → año BCE/CE = 1950 - 14C_age
-//  - TL:  año BCE/CE = TL_Age_AC_DC → BP = 1950 - TL_Age_AC_DC
+//  - 14C: BP = 14C_age            → año BC/AD = 1950 - 14C_age
+//  - TL:  año BC/AD = TL_Age_AC_DC → BP = 1950 - TL_Age_AC_DC
 function parseYear(c14: string | undefined, tl: string | undefined): number | null {
   if (c14) {
     const age = parseFloat(c14);
@@ -43,9 +43,9 @@ function parseYear(c14: string | undefined, tl: string | undefined): number | nu
 
 function formatYear(y: number, mode: TimeMode): string {
   if (y === PRESENT) return "Present";
-  if (mode === "BCE/CE") {
+  if (mode === "BC/AD") {
     if (y === 0) return "0";
-    return y < 0 ? `${Math.abs(y)} BCE` : `${y} CE`;
+    return y < 0 ? `${Math.abs(y)} BC` : `${y} AD`;
   }
   return `${PRESENT - y} BP (Uncal.)`;
 }
@@ -75,7 +75,7 @@ function generateMarks(mode: TimeMode) {
   } else {
     for (let y = min; y < max; y += MARK_STEP) {
       if (y === 0) add(y, "0");
-      else add(y, y < 0 ? `${Math.abs(y) / 1000}k BCE` : `${y / 1000}k CE`);
+      else add(y, y < 0 ? `${Math.abs(y) / 1000}k BC` : `${y / 1000}k AD`);
     }
   }
 
@@ -85,12 +85,12 @@ function generateMarks(mode: TimeMode) {
 
 const TIMELINE_DISCLAIMER = [
   "To include 14C and TL dates in a single timeline, some compromises were necessary.",
-  "In both timelines, the present is set to 1950 CE.",
+  "In both timelines, the present is set to 1950 AD.",
   "In the BP timeline: 14C dates are plotted using their \"14C_age\" values, without any calibration; TL dates are converted to BP by subtracting \"TL_Age_AC_DC\" from 1950. This BP value may differ from the BP value reported by the laboratory, as the latter is calculated using the reference year specified in the laboratory report.",
-  "In the BCE/CE timeline: 14C dates are obtained by subtracting \"14C_age\" from 1950; TL dates are plotted using their \"TL_Age_AC_DC\" values directly.",
+  "In the BC/AD timeline: 14C dates are obtained by subtracting \"14C_age\" from 1950; TL dates are plotted using their \"TL_Age_AC_DC\" values directly.",
   "Given these compromises, the information shown is for reference purposes only. Dates near the limits of the selected time range may be excluded or misplaced, so results should be checked by the user.",
-  "Because 14C ages are uncalibrated, their conversion to the BCE/CE scale represents only a change of scale and does not constitute a true calendar date.",
-  "\"TL_Age_AC_DC\" is expressed in calendar years CE, with positive values corresponding to CE and negative values to BCE.",
+  "Because 14C ages are uncalibrated, their conversion to the BC/AD scale represents only a change of scale and does not constitute a true calendar date.",
+  "\"TL_Age_AC_DC\" is expressed in calendar years (BC/AD), with positive values corresponding to AD and negative values to BC.",
 ];
 
 function DatingTicks({ years, min, max }: { years: number[], min: number, max: number }) {
@@ -553,11 +553,11 @@ ${DATING_GROUP_BY}`);
                     BP
                   </button>
                   <button
-                    className={`modeBtn ${timeMode === "BCE/CE" ? "active" : ""}`}
-                    aria-pressed={timeMode === "BCE/CE"}
-                    onClick={() => handleTimeModeChange("BCE/CE")}
+                    className={`modeBtn ${timeMode === "BC/AD" ? "active" : ""}`}
+                    aria-pressed={timeMode === "BC/AD"}
+                    onClick={() => handleTimeModeChange("BC/AD")}
                   >
-                    BCE/CE
+                    BC/AD
                   </button>
                 </div>
               </div>

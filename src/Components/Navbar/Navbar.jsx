@@ -5,13 +5,13 @@ import logo from "../../assets/home.svg"
 import "./Navbar.css"
 
 const NAV_LINKS = [
-  { to: "/news", label: "News" },
   { to: "/queries", label: "Queries" },
   { to: "/chatbot", label: "Chatbot" },
   { to: "/map", label: "Map" },
   { to: "/graph", label: "Graph" },
   { to: "/data", label: "Data" },
   { to: "/resources", label: "Resources" },
+  { to: "/news", label: "News" },
   { to: "/about", label: "About" },
 ];
 

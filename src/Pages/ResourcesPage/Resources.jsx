@@ -26,7 +26,7 @@ const REPOSITORIES = [
         name: "ArKG",
         url: "https://github.com/ArKG-Data/ArKG",
         stack: "Git submodules",
-        description: <>Umbrella repository that pins the browser, documentation and data modules as Git submodules, so the whole project can be cloned at a consistent state with <code>git clone --recurse-submodules</code>. Each public release is archived on Zenodo under the DOI <ExternalLink href="https://doi.org/10.5281/zenodo.19672717">10.5281/zenodo.19672717</ExternalLink>, which always resolves to the latest version.</>,
+        description: <>Umbrella repository that pins the browser, documentation and data modules as Git submodules, so the whole project can be cloned at a consistent state with <code>git clone --recurse-submodules</code>. The project is registered on Zenodo under the DOI <ExternalLink href="https://doi.org/10.5281/zenodo.19672717">10.5281/zenodo.19672717</ExternalLink>, which always resolves to the latest release. Code and data are available in the repositories listed here.</>,
     },
     {
         name: "ArKG-Browser",
@@ -108,6 +108,7 @@ const ResourcesPage = () => {
                 <div className="resources-section">
                     <h2>Source code</h2>
                     <p>ArKG is fully open source. To cite the project, see <Link to="/">How to Cite</Link> on the home page.</p>
+                    <p>ArKG code and data are licensed under <ExternalLink href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</ExternalLink>.</p>
                     <ul className="repo-grid">
                         {REPOSITORIES.map((repo) => (
                             <li key={repo.name} className="repo-card">
